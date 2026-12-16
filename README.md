@@ -462,7 +462,7 @@ y preparar la documentación del proyecto.
 | Recurso               | Enlace                                                                     |
 |-----------------------|----------------------------------------------------------------------------|
 | Repositorio de GitHub | [Finanzas personales](https://github.com/jmarrero3715/finanzas_personales) |
-| Video demostrativo    | [video demonstrativo](docs/video/video_pantalla_finanzas.mp4)              |
+| Video demostrativo    | [video demonstrativo](https://drive.google.com/file/d/10-ybaETF4TWCNIEq7QwGjXa8ZhVWk4Gu/view?usp=sharing)              |
 
 ## 11. Privacidad y control de versiones
 
