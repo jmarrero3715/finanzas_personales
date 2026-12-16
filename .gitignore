@@ -46,3 +46,12 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+build/
+
+# Bases de datos locales de Hive
+*.hive
+*.hive.lock
+*.lock.hive
+
+# Videos demostrativos
+docs/video/*.mp4
