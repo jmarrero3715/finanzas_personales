@@ -1,4 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
+
 import 'domain.dart';
 
 class FinanceStore {
@@ -10,36 +11,31 @@ class FinanceStore {
   final Box<dynamic> settings;
 
   // Obtener todos los movimientos ordenados por fecha e ID.
-  List<Movement> get all => movements.keys
-      .map((key) => Movement.fromMap(
-    key as int,
-    movements.get(key) as Map,
-  ))
-      .toList()
-    ..sort((a, b) {
-      final byDate = b.date.compareTo(a.date);
+  List<Movement> get all =>
+      movements.keys
+          .map((key) => Movement.fromMap(key as int, movements.get(key) as Map))
+          .toList()
+        ..sort((a, b) {
+          final byDate = b.date.compareTo(a.date);
 
-      return byDate != 0
-          ? byDate
-          : b.id!.compareTo(a.id!);
-    });
+          return byDate != 0 ? byDate : b.id!.compareTo(a.id!);
+        });
 
   // Obtener las categorías existentes o predeterminadas.
-  List<String> get categories =>
-      List<String>.from(
-        settings.get(
-          'categories',
-          defaultValue: <String>[
-            'Alimentación',
-            'Transporte',
-            'Vivienda',
-            'Salud',
-            'Entretenimiento',
-            'Salario',
-            'Otros',
-          ],
-        ) as List,
-      );
+  List<String> get categories => List<String>.from(
+    settings.get(
+      'categories',
+      defaultValue: <String>[
+        'Alimentación',
+        'Transporte',
+        'Vivienda',
+        'Salud',
+        'Entretenimiento',
+        'Salario',
+        'Otros',
+      ],
+    ) as List,
+  );
 
   // Añadir una nueva categoría.
   Future<void> addCategory(String name) async {
@@ -54,15 +50,11 @@ class FinanceStore {
 
     // Validar el nombre reservado.
     if (clean.toLowerCase() == 'todas') {
-      throw ArgumentError(
-        'Todas es un nombre reservado para los filtros.',
-      );
+      throw ArgumentError('Todas es un nombre reservado para los filtros.');
     }
 
     // Evitar categorías duplicadas.
-    if (current.any(
-          (c) => c.toLowerCase() == clean.toLowerCase(),
-    )) {
+    if (current.any((c) => c.toLowerCase() == clean.toLowerCase())) {
       throw ArgumentError('La categoría ya existe.');
     }
 
@@ -93,10 +85,7 @@ class FinanceStore {
 
   // Consultar el presupuesto de un mes.
   int budget(DateTime month) =>
-      settings.get(
-        'budget:${monthKey(month)}',
-        defaultValue: 0,
-      ) as int;
+      settings.get('budget:${monthKey(month)}', defaultValue: 0) as int;
 
   // Guardar el presupuesto mensual.
   Future<void> saveBudget(DateTime month, int cents) async {

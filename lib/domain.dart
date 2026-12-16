@@ -11,10 +11,9 @@ int? parseCents(String text) {
 
   final parts = value.split('.');
 
-  final cents = int.parse(parts[0]) * 100 +
-      (parts.length == 2
-          ? int.parse(parts[1].padRight(2, '0'))
-          : 0);
+  final cents =
+      int.parse(parts[0]) * 100 +
+      (parts.length == 2 ? int.parse(parts[1].padRight(2, '0')) : 0);
 
   return cents > 0 ? cents : null;
 }
@@ -34,7 +33,7 @@ String monthKey(DateTime date) =>
 // Convierte la fecha al formato día/mes/año.
 String shortDate(DateTime date) =>
     '${date.day.toString().padLeft(2, '0')}/'
-        '${date.month.toString().padLeft(2, '0')}/${date.year}';
+    '${date.month.toString().padLeft(2, '0')}/${date.year}';
 
 // Modelo de un movimiento financiero.
 class Movement {
@@ -59,53 +58,38 @@ class Movement {
     'type': type,
     'cents': cents,
     'category': category,
-    'date': DateTime(date.year, date.month, date.day)
-        .toIso8601String(),
+    'date': DateTime(date.year, date.month, date.day).toIso8601String(),
     'note': note,
   };
 
   // Reconstruye un movimiento desde Hive.
-  factory Movement.fromMap(
-      int id,
-      Map<dynamic, dynamic> map,
-      ) =>
-      Movement(
-        id: id,
-        type: map['type'] as String,
-        cents: map['cents'] as int,
-        category: map['category'] as String,
-        date: DateTime.parse(map['date'] as String),
-        note: map['note'] as String,
-      );
+  factory Movement.fromMap(int id, Map<dynamic, dynamic> map) => Movement(
+    id: id,
+    type: map['type'] as String,
+    cents: map['cents'] as int,
+    category: map['category'] as String,
+    date: DateTime.parse(map['date'] as String),
+    note: map['note'] as String,
+  );
 }
 
 // Filtra los movimientos por año y mes.
-List<Movement> inMonth(
-    Iterable<Movement> items,
-    DateTime month,
-    ) =>
-    items
-        .where((m) =>
-    m.date.year == month.year &&
-        m.date.month == month.month)
-        .toList();
+List<Movement> inMonth(Iterable<Movement> items, DateTime month) => items
+    .where((m) => m.date.year == month.year && m.date.month == month.month)
+    .toList();
 
 // Calcula el total según el tipo de movimiento.
 int total(Iterable<Movement> items, String type) =>
-    items
-        .where((m) => m.type == type)
-        .fold(0, (sum, m) => sum + m.cents);
+    items.where((m) => m.type == type).fold(0, (sum, m) => sum + m.cents);
 
 // Calcula los gastos agrupados por categoría.
-Map<String, int> expensesByCategory(
-    Iterable<Movement> items,
-    ) {
+Map<String, int> expensesByCategory(Iterable<Movement> items) {
   final result = <String, int>{};
 
   for (final item in items.where((m) => m.type == 'gasto')) {
     result.update(
       item.category,
-          (value) => value + item.cents,
+      (value) => value + item.cents,
       ifAbsent: () => item.cents,
     );
   }
